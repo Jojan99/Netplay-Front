@@ -1,0 +1,161 @@
+<div class="min-h-full bg-gray-50 dark:bg-gray-900 p-6 space-y-6">
+
+  <!-- ── Bienvenida ──────────────────────────────────────────────── -->
+  <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+    <div>
+      <p class="text-xs font-medium uppercase tracking-widest text-gray-400 dark:text-gray-500">{{ today }}</p>
+      <h1 class="mt-1 text-xl font-semibold text-gray-800 dark:text-white">
+        Bienvenido<ng-container *ngIf="companyName">, <span class="text-blue-600 dark:text-blue-400">{{ companyName }}</span></ng-container>
+      </h1>
+    </div>
+    <span class="self-start text-xs font-medium text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/30 px-3 py-1.5 rounded-full border border-blue-100 dark:border-blue-800">
+      Panel de control
+    </span>
+  </div>
+
+  <!-- ── KPI cards ───────────────────────────────────────────────── -->
+  <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+
+    <!-- Total en caja -->
+    <div class="bg-white dark:bg-gray-800 rounded-2xl p-5 border border-gray-100 dark:border-gray-700 shadow-sm hover:shadow-md transition-shadow group">
+      <div class="flex items-start justify-between mb-4">
+        <p class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide">Total en caja</p>
+        <div class="w-9 h-9 rounded-xl bg-emerald-50 dark:bg-emerald-900/30 flex items-center justify-center shrink-0">
+          <svg class="w-4.5 h-4.5 text-emerald-600 dark:text-emerald-400 w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0 1 15.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 0 1 3 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 0 0-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 0 1-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 0 0 3 15h-.75M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm3 0h.008v.008H18V10.5Zm-12 0h.008v.008H6V10.5Z"/>
+          </svg>
+        </div>
+      </div>
+      <p class="text-2xl font-bold text-gray-900 dark:text-white">$ {{ valor_caja_total | number:'1.0-0' }}</p>
+      <div class="h-0.5 w-10 bg-emerald-500 rounded-full mt-3 group-hover:w-16 transition-all duration-300"></div>
+    </div>
+
+    <!-- Facturas pendientes -->
+    <div class="bg-white dark:bg-gray-800 rounded-2xl p-5 border border-gray-100 dark:border-gray-700 shadow-sm hover:shadow-md transition-shadow group">
+      <div class="flex items-start justify-between mb-4">
+        <p class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide">Facturas pendientes</p>
+        <div class="w-9 h-9 rounded-xl bg-amber-50 dark:bg-amber-900/30 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5 text-amber-500 dark:text-amber-400" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z"/>
+          </svg>
+        </div>
+      </div>
+      <p class="text-2xl font-bold text-gray-900 dark:text-white">$ {{ valor_pending | number:'1.0-0' }}</p>
+      <div class="h-0.5 w-10 bg-amber-400 rounded-full mt-3 group-hover:w-16 transition-all duration-300"></div>
+    </div>
+
+    <!-- Registrados instalados -->
+    <div class="bg-white dark:bg-gray-800 rounded-2xl p-5 border border-gray-100 dark:border-gray-700 shadow-sm hover:shadow-md transition-shadow group">
+      <div class="flex items-start justify-between mb-4">
+        <p class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide">Clientes instalados</p>
+        <div class="w-9 h-9 rounded-xl bg-blue-50 dark:bg-blue-900/30 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5 text-blue-600 dark:text-blue-400" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0 1 11.964-3.07M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0Zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z"/>
+          </svg>
+        </div>
+      </div>
+      <p class="text-2xl font-bold text-gray-900 dark:text-white">{{ TotalUser }}</p>
+      <div class="h-0.5 w-10 bg-blue-500 rounded-full mt-3 group-hover:w-16 transition-all duration-300"></div>
+    </div>
+
+    <!-- Total egresos -->
+    <div class="bg-white dark:bg-gray-800 rounded-2xl p-5 border border-gray-100 dark:border-gray-700 shadow-sm hover:shadow-md transition-shadow group">
+      <div class="flex items-start justify-between mb-4">
+        <p class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide">Total egresos</p>
+        <div class="w-9 h-9 rounded-xl bg-rose-50 dark:bg-rose-900/30 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5 text-rose-500 dark:text-rose-400" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6 9 12.75l4.286-4.286a11.948 11.948 0 0 1 4.306 6.43l.776 2.898m0 0 3.182-5.511m-3.182 5.51-5.511-3.181"/>
+          </svg>
+        </div>
+      </div>
+      <p class="text-2xl font-bold text-gray-900 dark:text-white">$ {{ valor_egresses | number:'1.0-0' }}</p>
+      <div class="h-0.5 w-10 bg-rose-500 rounded-full mt-3 group-hover:w-16 transition-all duration-300"></div>
+    </div>
+
+    <!-- Facturas pagadas -->
+    <div class="bg-white dark:bg-gray-800 rounded-2xl p-5 border border-gray-100 dark:border-gray-700 shadow-sm hover:shadow-md transition-shadow group">
+      <div class="flex items-start justify-between mb-4">
+        <p class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide">Facturas pagadas</p>
+        <div class="w-9 h-9 rounded-xl bg-sky-50 dark:bg-sky-900/30 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5 text-sky-600 dark:text-sky-400" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/>
+          </svg>
+        </div>
+      </div>
+      <p class="text-2xl font-bold text-gray-900 dark:text-white">{{ count_paid }}</p>
+      <div class="h-0.5 w-10 bg-sky-500 rounded-full mt-3 group-hover:w-16 transition-all duration-300"></div>
+    </div>
+
+    <!-- Contratos deshabilitados -->
+    <div class="bg-white dark:bg-gray-800 rounded-2xl p-5 border border-gray-100 dark:border-gray-700 shadow-sm hover:shadow-md transition-shadow group">
+      <div class="flex items-start justify-between mb-4">
+        <p class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide">Contratos inactivos</p>
+        <div class="w-9 h-9 rounded-xl bg-rose-50 dark:bg-rose-900/30 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5 text-rose-500 dark:text-rose-400" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M22 10.5h-6m-2.25-4.125a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0ZM4 19.235v-.11a6.375 6.375 0 0 1 12.75 0v.109A12.318 12.318 0 0 1 10.374 21c-2.331 0-4.512-.645-6.374-1.766Z"/>
+          </svg>
+        </div>
+      </div>
+      <p class="text-2xl font-bold text-gray-900 dark:text-white">{{ inactive }}</p>
+      <div class="h-0.5 w-10 bg-rose-500 rounded-full mt-3 group-hover:w-16 transition-all duration-300"></div>
+    </div>
+
+    <!-- Ingresos mes por facturas -->
+    <div class="bg-white dark:bg-gray-800 rounded-2xl p-5 border border-gray-100 dark:border-gray-700 shadow-sm hover:shadow-md transition-shadow group">
+      <div class="flex items-start justify-between mb-4">
+        <p class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide">Ingresos del mes</p>
+        <div class="w-9 h-9 rounded-xl bg-emerald-50 dark:bg-emerald-900/30 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5 text-emerald-600 dark:text-emerald-400" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18 9 11.25l4.306 4.306a11.95 11.95 0 0 1 5.814-5.518l2.74-1.22m0 0-5.94-2.281m5.94 2.28-2.28 5.941"/>
+          </svg>
+        </div>
+      </div>
+      <p class="text-2xl font-bold text-gray-900 dark:text-white">$ {{ valor_ingreso | number:'1.0-0' }}</p>
+      <div class="h-0.5 w-10 bg-emerald-500 rounded-full mt-3 group-hover:w-16 transition-all duration-300"></div>
+    </div>
+
+    <!-- Contratos habilitados -->
+    <div class="bg-white dark:bg-gray-800 rounded-2xl p-5 border border-gray-100 dark:border-gray-700 shadow-sm hover:shadow-md transition-shadow group">
+      <div class="flex items-start justify-between mb-4">
+        <p class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide">Contratos activos</p>
+        <div class="w-9 h-9 rounded-xl bg-indigo-50 dark:bg-indigo-900/30 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5 text-indigo-600 dark:text-indigo-400" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0 1 12 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 0 1 6 18.719m12 0a5.971 5.971 0 0 0-.941-3.197m0 0A5.995 5.995 0 0 0 12 12.75a5.995 5.995 0 0 0-5.058 2.772m0 0a3 3 0 0 0-4.681 2.72 8.986 8.986 0 0 0 3.74.477m.94-3.197a5.971 5.971 0 0 0-.94 3.197M15 6.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm6 3a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Zm-13.5 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z"/>
+          </svg>
+        </div>
+      </div>
+      <p class="text-2xl font-bold text-gray-900 dark:text-white">{{ active }}</p>
+      <div class="h-0.5 w-10 bg-indigo-500 rounded-full mt-3 group-hover:w-16 transition-all duration-300"></div>
+    </div>
+
+  </div>
+
+  <!-- ── Gráficas ─────────────────────────────────────────────────── -->
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+
+    <div class="bg-white dark:bg-gray-800 rounded-2xl p-5 border border-gray-100 dark:border-gray-700 shadow-sm">
+      <h2 class="text-sm font-semibold text-gray-700 dark:text-gray-200 mb-1">Contratos por meses</h2>
+      <p class="text-xs text-gray-400 dark:text-gray-500 mb-4">Habilitados vs Deshabilitados</p>
+      <canvas id="contractsChart"></canvas>
+    </div>
+
+    <div class="bg-white dark:bg-gray-800 rounded-2xl p-5 border border-gray-100 dark:border-gray-700 shadow-sm">
+      <h2 class="text-sm font-semibold text-gray-700 dark:text-gray-200 mb-1">Clientes por meses</h2>
+      <p class="text-xs text-gray-400 dark:text-gray-500 mb-4">Registrados vs Eliminados</p>
+      <canvas id="clientsChart"></canvas>
+    </div>
+
+    <div class="bg-white dark:bg-gray-800 rounded-2xl p-5 border border-gray-100 dark:border-gray-700 shadow-sm">
+      <h2 class="text-sm font-semibold text-gray-700 dark:text-gray-200 mb-1">Reporte financiero</h2>
+      <p class="text-xs text-gray-400 dark:text-gray-500 mb-4">Ingresos vs Egresos</p>
+      <canvas id="incomeChart"></canvas>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- Spinner de carga -->
+<div *ngIf="isLoading" class="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm">
+  <div class="w-12 h-12 rounded-full border-4 border-gray-200 border-t-blue-500 animate-spin"></div>
+</div>
